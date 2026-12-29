@@ -21,8 +21,8 @@ export default function Capabilities() {
           </FadeIn>
           <FadeIn delay={0.05}>
             <h2 className="mx-auto mt-6 max-w-3xl font-display text-3xl leading-[1.08] tracking-[-0.01em] md:text-5xl lg:mx-0">
-              Deepest in data and infrastructure, fluent across the rest of the
-              stack.
+              Deepest in cloud and data, comfortable across the rest of the
+              product.
             </h2>
           </FadeIn>
         </div>

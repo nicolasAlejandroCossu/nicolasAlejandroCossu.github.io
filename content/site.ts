@@ -3,19 +3,18 @@
  * Update values here and they propagate across every section.
  */
 export const site = {
-  name: "Nicolas Cossu",
-  role: "Forward Deployed Engineer",
+  name: "Nicolás Cossu",
+  role: "Cloud & Platform Engineer",
 
-  // Hero tagline: your one-line take on what a Forward Deployed Engineer is.
-  // Replace with your preferred phrasing.
-  tagline: "The bridge between deep engineering and the client's frontier.",
+  // Hero tagline: one concrete line on what you build.
+  tagline: "Cloud infrastructure and data systems for unpredictable demand.",
   heroStatement:
-    "I build the critical data systems companies depend on, then embed where they're actually used.",
+    "I design AWS infrastructure and build the services that connect applications and data.",
 
-  location: "Buenos Aires, Argentina",
+  location: "La Plata, Argentina",
   available: true,
   availabilityNote:
-    "Open to Forward Deployed Engineer, Data Engineer, Project Manager and Team Lead roles.",
+    "Open to cloud, platform and data engineering roles, working remotely from Argentina.",
 
   email: "nicolas.cossu2006@gmail.com",
   links: {
@@ -38,17 +37,20 @@ export const site = {
   photo: "/profile.webp",
 } as const;
 
-// "What is an FDE": the convergence moment.
-export const fde = {
-  left: "Deep Engineering",
-  right: "Client Frontier",
-  term: "Forward Deployed Engineer",
+// The focus beat after the hero: two sides converge into the role.
+export const focus = {
+  eyebrow: "What I do",
+  left: "Cloud Infrastructure",
+  right: "Data Systems",
+  // `termAccent` renders in italic cherry after `term`.
+  term: "Cloud & Platform",
+  termAccent: "Engineer",
   lines: [
-    "A Forward Deployed Engineer doesn't ship code and walk away.",
-    "I embed in the client's hardest problem and own the system that solves it, from architecture to production.",
+    "I design around how a system is really used: when traffic arrives, what can fail, and who has to operate it.",
+    "Then I build the services and pipelines that run on it, working directly with the teams that depend on them.",
   ],
   // Three pillars of the role (rendered as a clean trio, no math symbols).
-  pillars: ["Deep engineering", "Client strategy", "Field execution"],
+  pillars: ["AWS & Terraform", "Airflow & dbt", "Python & PostgreSQL"],
 } as const;
 
 export const nav = [

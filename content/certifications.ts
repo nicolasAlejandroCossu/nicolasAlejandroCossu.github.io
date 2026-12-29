@@ -3,25 +3,38 @@ import type { CSSProperties } from "react";
 export interface Certification {
   title: string;
   issuer: string;
-  /** Image in /public/credentials. */
+  /** Image in /public/credentials. Without one the card shows the title as text. */
   image?: string;
   /** Link to the credential / issuer page. Leave "" to hide the link. */
   url?: string;
   /**
    * Acquisition date as "YYYY-MM" (e.g. "2023-03") — drives the carousel order
-   * (newest first) and is shown as "Mar 2023". "YYYY" alone also works.
+   * (newest first) and is shown as "Mar 2023". "YYYY" alone also works. Leave it
+   * out while the exact date is unconfirmed: the card shows only the issuer and
+   * sorts first.
    */
-  date: string;
+  date?: string;
 }
 
 /**
  * Certificates carousel. Cards are auto-sorted by `date` (newest first), so the
  * order in this array doesn't matter.
- *
- * TODO(Nico): confirm the guessed titles/issuers, set real "YYYY-MM" dates and
- * add credential URLs where you have them.
  */
 export const certifications: Certification[] = [
+  // Image and url to be added from the AWS Certification account. Do not use the
+  // exam results notice here: it shows the candidate ID.
+  {
+    title: "AWS Certified AI Business Strategist",
+    issuer: "Amazon Web Services",
+    date: "2026-11",
+  },
+  {
+    title: "AWS Certified Cloud Practitioner",
+    issuer: "Amazon Web Services",
+    image: "/credentials/aws-cloud-practitioner.webp",
+    url: "https://aws.amazon.com/verification",
+    date: "2026-11",
+  },
   {
     title: "CS50's Introduction to Programming with Python",
     issuer: "Harvard University",
@@ -51,7 +64,7 @@ export const certifications: Certification[] = [
     date: "2024-09",
   },
   {
-    title: "Data Science Tools",
+    title: "Tools for Data Science",
     issuer: "IBM",
     image: "/credentials/ibm-ds0105.webp",
     url: "https://courses.cognitiveclass.ai/certificates/08bc3ab4364a42e7bef9544dce7546ac",
@@ -65,22 +78,22 @@ export const certifications: Certification[] = [
     date: "2025-02",
   },
   {
-    title: "Electronics Technician Degree",
-    issuer: "San Vicente Technical School",
+    title: "Technical Secondary Diploma in Electronics",
+    issuer: "Escuela Técnica San Vicente de Paúl",
     image: "/credentials/san-vicente-electronics-degree.webp",
     url: "",
     date: "2025-12",
   },
   {
-    title: "Pedro B. Palacios National Award",
-    issuer: "La Plata Deliberative Council",
+    title: "Pedro B. Palacios Distinction",
+    issuer: "La Plata City Council",
     image: "/credentials/national-pedro-b-palacios-award.webp",
     url: "",
     date: "2025-12",
   },
   {
-    title: "Siemens LOGO! Contest",
-    issuer: "Siemens", 
+    title: "LOGO! Contest 2025, participation",
+    issuer: "Siemens",
     image: "/credentials/siemens-logo-recognition.webp",
     url: "",
     date: "2025-11",
@@ -129,12 +142,12 @@ export const issuerLogos: Record<string, IssuerLogo> = {
     desktop: { width: "min(40vw, 750px)", top: "16%", right: "6%" },
     compact: { width: "min(66vw, 320px)" },
   },
-  "San Vicente Technical School": {
+  "Escuela Técnica San Vicente de Paúl": {
     src: "/logos/san-vicente.svg",
     desktop: { width: "min(32vw, 340px)", top: "8%", right: "10%" },
     compact: { width: "min(56vw, 280px)" },
   },
-  "National Recognition": {
+  "La Plata City Council": {
     src: "/logos/pedro-palacios.svg",
     desktop: { width: "min(32vw, 500px)", top: "10%", right: "19%" },
     compact: { width: "min(56vw, 280px)" },

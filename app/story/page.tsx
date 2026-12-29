@@ -5,14 +5,14 @@ import JsonLd from "@/components/JsonLd";
 import { buildStoryGraph } from "@/content/seo";
 
 export const metadata: Metadata = {
-  title: "Full History: From Game Modder to Data Engineer",
+  title: "Full History: From Game Maps to Cloud Infrastructure",
   description:
-    "The long version of Nicolas Cossu's path: from modding Minecraft at eight, through data science and an electronics degree, to owning data systems at production scale as a Data Engineer at Luno and co-founding the software studio Exos.",
+    "The long version of Nicolas Cossu's path: from Minecraft maps, through electronics and data science, to designing cloud infrastructure at Luno and co-founding the software studio Exos.",
   alternates: { canonical: "/story/" },
   openGraph: {
     title: "Nicolas Cossu — Full History",
     description:
-      "From modding Minecraft at eight to owning data systems at production scale as a Data Engineer.",
+      "From Minecraft maps to designing the cloud infrastructure behind live systems.",
     url: "/story/",
     type: "profile",
   },

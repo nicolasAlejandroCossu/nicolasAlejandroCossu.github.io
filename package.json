@@ -2,7 +2,7 @@
   "name": "nicolas-cossu-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Nicolas Cossu — Forward Deployed Engineer. Cinematic editorial portfolio.",
+  "description": "Nicolas Cossu — Cloud & Platform Engineer. Cinematic editorial portfolio.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

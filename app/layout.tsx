@@ -67,7 +67,7 @@ export const metadata: Metadata = {
         url: site.photo,
         width: 600,
         height: 800,
-        alt: "Nicolas Cossu — Data Engineer & Forward Deployed Engineer",
+        alt: defaultTitle,
       },
     ],
   },

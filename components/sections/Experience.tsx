@@ -24,7 +24,7 @@ export default function Experience() {
             as="h2"
             className="mx-auto mt-6 max-w-3xl text-center font-display text-3xl leading-[1.08] tracking-[-0.01em] md:text-5xl lg:mx-0 lg:text-left"
           >
-            I build systems thousands of people rely on.
+            From data pipelines to the infrastructure they run on.
           </RevealText>
         </div>
 

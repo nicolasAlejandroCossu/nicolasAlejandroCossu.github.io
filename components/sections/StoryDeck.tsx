@@ -364,7 +364,7 @@ export default function StoryDeck() {
                         The long way here.
                       </h1>
                       <p data-reveal className="mx-auto mt-7 max-w-xl text-base text-noir/65 md:text-lg">
-                        From modding a game at eight to systems thousands of people rely on. The unedited version, failures and all.
+                        From making game maps to designing cloud infrastructure. The unedited version, failures and all.
                       </p>
                     </div>
                   </div>

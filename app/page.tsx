@@ -2,7 +2,7 @@ import Preloader from "@/components/Preloader";
 import SmoothScroll from "@/components/SmoothScroll";
 import Nav from "@/components/Nav";
 import Hero from "@/components/sections/Hero";
-import Fde from "@/components/sections/Fde";
+import Focus from "@/components/sections/Focus";
 import About from "@/components/sections/About";
 import Experience from "@/components/sections/Experience";
 import Work from "@/components/sections/Work";
@@ -23,7 +23,7 @@ export default function Home() {
       <SmoothScroll>
         <main>
           <Hero />
-          <Fde />
+          <Focus />
           <About />
           <Experience />
           <Work />

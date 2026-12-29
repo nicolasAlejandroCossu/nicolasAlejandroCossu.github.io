@@ -9,40 +9,41 @@ export interface ExperienceTrack {
 }
 
 /**
- * Two parallel tracks, CV-style. Hard proof lives here in context
- * (100k+ AWS architecture, solo platforms, 70k migration) plus the ownership
- * signals. Client work stays anonymous: milestones and tech, never names.
+ * Two parallel tracks, CV-style. Client work stays anonymous: what was built
+ * and how, never names or internal figures.
  */
 export const experience: ExperienceTrack[] = [
   {
     key: "professional",
     label: "Professional",
     org: "Luno",
-    role: "Semi-Senior Data Engineer",
+    role: "Data Engineer",
     period: "April 2025 - Present",
-    summary: "Data systems, cloud architecture and full platforms, owned end to end.",
+    summary:
+      "Cloud infrastructure, backend and data. I joined when the company was still called Wollen Labs.",
     bullets: [
-      "Architected and built the AWS infrastructure to migrate a 100,000+ user platform: strict SLA, high availability, live events at 10,000 concurrent users, hardened security and a full cost model.",
-      "Shipped two production platforms in parallel as the sole engineer: a multi-country analytics platform on GCP with dynamic metrics, and an RPA operations console.",
-      "Migrated 70,000 users from a legacy system to a modern one in production, with zero disruption.",
-      "Built the AI layer of an OCR document pipeline on AWS, with an LLM fallback on Amazon Bedrock.",
-      "Own massive APIs and high concurrency systems on Snowflake, with production ETLs.",
-      "Wrote the technical proposal that won a key client, then designed its cloud infrastructure from scratch.",
+      "Led the redesign of an AWS environment for a live-event platform, separating web, API and background workloads into ECS Fargate services that scale independently and are managed with Terraform.",
+      "Combined capacity scheduled around each event with reactive scaling, then evaluated the design in staging through load tests and recovery exercises.",
+      "Built ETL pipelines for a creator analytics platform designed for 100,000+ users and millions of rows, ingesting data from multiple APIs with different formats through Airflow, dbt and Snowflake.",
+      "Modeled those sources into consistent datasets with dbt, orchestrated the workers in Airflow and shipped fixes with tests. Later reviewed the pipeline after its handoff to another team.",
+      "Redesigned media uploads around presigned URLs and asynchronous processing, so users can track progress while files are validated.",
+      "Migrated 70,000+ user accounts from a legacy platform to production with no reported service interruption, using custom parsing scripts, fallback logic and backups.",
+      "Built a credit analytics application with FastAPI, React and Snowflake, with country-level access controls and configurable metrics.",
+      "Developed a PostgreSQL-backed job queue for browser automation, using transactional locks to coordinate concurrent workers.",
     ],
   },
   {
     key: "entrepreneurship",
     label: "Entrepreneurship",
     org: "Exos",
-    role: "Co-Founder",
+    role: "Co-Founder & Software Engineer",
     period: "May 2026 - Present",
-    summary: "Leading delivery for real clients, start to finish.",
+    summary: "A two-person studio, working directly with business owners.",
     bullets: [
-      "Co-founded Exos, a software studio, and lead delivery from first call to production.",
-      "Owned Cortex Events end to end: negotiation, roadmap, estimation, AI assisted UX, architecture and development.",
-      "Wrote and won the proposal for Cortex Events, then designed its cloud architecture from scratch.",
-      "Built and launched my own ecommerce product, CapyThemAll.",
-      "Delivered 6+ projects for Argentine SMBs, from multi-tenant systems to custom platforms, all running in production.",
+      "Co-founded the studio and work with business owners to scope, build and maintain custom software.",
+      "Built e-commerce workflows for inventory reservations, payment reconciliation and shipping integrations with FastAPI, PostgreSQL and Next.js.",
+      "Develop reusable storefront and backend components that support new client work and ongoing maintenance.",
+      "Take part in proposals, estimates and technical decisions, then stay on for deployment and support.",
     ],
   },
 ];

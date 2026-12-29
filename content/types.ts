@@ -43,7 +43,13 @@ export interface Project {
   category: string;
   year: string;
   role: string;
-  status: "Live" | "In construction" | "On Hold" | "Shipped" | "Case study";
+  status:
+    | "In production"
+    | "Active"
+    | "In development"
+    | "Demo"
+    | "Paused"
+    | "Case study";
   summary: string;
   description: string[];
   stack: string[];

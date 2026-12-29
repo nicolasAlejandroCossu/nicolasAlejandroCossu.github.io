@@ -1,53 +1,43 @@
 # Nicolas Cossu
 
-> Nicolas Cossu is a Data Engineer (at Luno) and Forward Deployed Engineer based in Buenos Aires, Argentina. He builds, owns and ships production data systems end to end — ETL pipelines, high-availability cloud architecture on AWS and GCP, and the product on top — and leads delivery as a team leader and project manager. Background in data science and data analytics.
+> Nicolas Cossu (Nicolás Alejandro Cossu) is a cloud and data engineer based in La Plata, Argentina. He designs AWS infrastructure with Terraform, builds ETL pipelines with Airflow, dbt and Snowflake, and develops Python and PostgreSQL services with client engineering teams. He is a Data Engineer at Luno and co-founder of the software studio Exos.
 
 Canonical site: https://nicolasalejandrocossu.github.io
 
-## Roles (in priority order)
-
-1. Data Engineer
-2. Forward Deployed Engineer
-3. Team Leader
-4. Project Manager
-5. Data Scientist
-6. Data Analyst
-
 ## Profile
 
-- Name: Nicolas Cossu (Nicolas Alejandro Cossu)
-- Location: Buenos Aires, Argentina
-- Current role: Semi-Senior Data Engineer at Luno (since April 2025)
-- Co-Founder & Engineer at Exos, a software studio for Argentine SMBs
-- Languages: Spanish (native), English (EF SET certified)
-- Open to: Forward Deployed Engineer, Data Engineer, Project Manager and Team Lead roles
+- Focus: Cloud & Platform Engineer (AWS, Terraform, Python, PostgreSQL)
+- Also relevant for: Data Engineer, Backend Engineer, Forward Deployed Engineer
+- Location: La Plata, Buenos Aires, Argentina (remote)
+- Current role: Data Engineer at Luno, formerly Wollen Labs (since April 2025)
+- Co-Founder & Software Engineer at Exos, a two-person software studio (since May 2026)
+- Languages: Spanish (native), English (EF SET C1 Advanced)
 
 ## Core expertise
 
-- Data engineering: ETL/ELT pipelines, data warehousing, high-volume and high-concurrency systems
-- Stack: Python, SQL, Snowflake, Apache Airflow, FastAPI, PostgreSQL, Redis
-- Cloud: AWS (EC2, ECS Fargate, Lambda, EventBridge, S3, RDS, ElastiCache, CloudFront, WAF, Cognito, SNS, SES, Route 53, CloudWatch, Secrets Manager, Textract, Bedrock), Google Cloud Platform (Cloud Run, Cloud SQL, Secret Manager), Microsoft Azure; Terraform, Docker, GitHub Actions CI/CD
-- Architecture: high availability, disaster recovery, cloud security, cost modeling, multi-tenant architecture, REST APIs
-- Adjacent: data science, data analytics, Pandas, NumPy, Tableau, AI agents and AI workflows, LLM integration, OCR pipelines, RPA (Playwright), React and TypeScript frontends, IoT
-- Leadership: technical leadership, project management, end-to-end software delivery
+- Cloud: AWS (ECS Fargate, Lambda, S3, RDS, CloudFront, CloudWatch), Terraform, autoscaling, load testing, recovery planning, Docker, CI/CD, Google Cloud Platform
+- Data: Python, SQL, Snowflake, Apache Airflow, dbt, ETL, data modeling, migrations
+- Backend: FastAPI, SQLAlchemy, PostgreSQL, Redis, REST APIs, job queues, concurrency control, idempotency
+- Applied AI and product: LLM integration (Amazon Bedrock), OCR, browser automation, Next.js, React, TypeScript, React Native
 
-## Proof points
+## Experience highlights
 
-- Architected and built the AWS infrastructure to migrate a 100,000+ user platform under a strict SLA: high availability, live events at 10,000 concurrent users, hardened security and a full cost model
-- Shipped two production platforms in parallel as the sole engineer: a multi-country analytics platform on GCP with user-defined metrics, and an RPA operations console
-- Migrated 70,000+ users from a legacy system to a modern one in production with zero disruption (single 10+ hour run)
-- Built the AI layer of a serverless OCR document pipeline on AWS, with an LLM fallback on Amazon Bedrock
-- Wrote and won a technical proposal for a key client, then designed its cloud infrastructure from scratch
-- Owned Cortex Events, a national-scale medical-congress platform, end to end (leadership, architecture, backend, infrastructure)
-- Co-founded Exos, with 6+ projects delivered to SMBs and running in production, shipping validated multi-tenant systems and bespoke platforms
+- Led the redesign of an AWS environment for a live-event platform into independently scalable ECS Fargate services managed with Terraform, and evaluated it in staging through load tests and recovery exercises
+- Built ETL pipelines for a creator analytics platform designed for 100,000+ users and millions of rows, ingesting data from multiple APIs with different formats through Airflow, dbt and Snowflake
+- Migrated 70,000+ user accounts from a legacy platform to production with no reported service interruption during the migration
+- Built a credit analytics application with FastAPI, React and Snowflake, with country-level access controls
+- Developed a PostgreSQL-backed job queue for browser automation
+- Integrated Amazon Bedrock into a document processing workflow to handle ambiguous OCR results
+- With Exos: e-commerce workflows for inventory reservations, payment reconciliation and shipping
 
 ## Education & credentials
 
+- AWS Certified AI Business Strategist (November 2026); AWS Certified Cloud Practitioner (November 2026)
 - Harvard CS50: Introduction to Programming with Python; Introduction to Databases with SQL
-- IBM Data Science track: Introduction to Data Science, Data Science Methodology, Data Science Tools
-- Electronics Technician Degree, San Vicente Technical School (top student / flag-bearer, 9.45 GPA)
-- EF SET English Certificate
-- Siemens LOGO! national contest recognition; Pedro B. Palacios National Award
+- IBM: Introduction to Data Science, Data Science Methodology, Tools for Data Science
+- Technical Secondary Diploma in Electronics, Escuela Técnica San Vicente de Paúl (top of the institution, flag-bearer, 9.45/10)
+- EF SET English Certificate, C1 Advanced
+- Pedro B. Palacios Distinction, La Plata City Council
 
 ## Links
 

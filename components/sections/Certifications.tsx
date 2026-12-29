@@ -5,7 +5,11 @@ import { gsap, Draggable } from "@/lib/gsap";
 import { useIsoLayoutEffect } from "@/lib/useIsoLayoutEffect";
 import FadeIn from "@/components/ui/FadeIn";
 import Atmosphere from "@/components/ui/Atmosphere";
-import { certifications, issuerLogos } from "@/content/certifications";
+import {
+  certifications,
+  issuerLogos,
+  type Certification,
+} from "@/content/certifications";
 
 /**
  * Background institution logo — customize freely.
@@ -38,15 +42,34 @@ function formatDate(d: string) {
   return d;
 }
 
+/** "Harvard University · Jul 2024", or just the issuer when undated. */
+function meta(c: Certification) {
+  return c.date ? `${c.issuer} · ${formatDate(c.date)}` : c.issuer;
+}
+
+/** Text stand-in for a credential that has no image yet. */
+function TextPlate({ c }: { c: Certification }) {
+  return (
+    <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center">
+      <span className="label text-cherry">{c.issuer}</span>
+      <span className="font-display text-xl leading-tight text-noir md:text-2xl">
+        {c.title}
+      </span>
+    </div>
+  );
+}
+
 /** Sortable key: "YYYY-MM" or "YYYY" → comparable number (newest = largest). */
-function dateKey(d: string) {
+function dateKey(d?: string) {
+  if (!d) return Infinity; // date not confirmed yet → recent, goes first
   const m = /^(\d{4})(?:-(\d{2}))?$/.exec(d);
   return m ? +m[1] * 100 + (m[2] ? +m[2] : 0) : 0;
 }
 
 // Newest first; array order in content/certifications.ts is irrelevant.
 const sortedCertifications = [...certifications].sort(
-  (a, b) => dateKey(b.date) - dateKey(a.date),
+  // `|| 0` covers two undated entries (Infinity - Infinity is NaN).
+  (a, b) => dateKey(b.date) - dateKey(a.date) || 0,
 );
 
 function Card({
@@ -70,21 +93,25 @@ function Card({
       className={`group block w-full text-left ${floatCaption ? "relative" : ""}`}
     >
       <div className="aspect-[4/3] overflow-hidden rounded-md border border-noir/10 bg-white/70 shadow-xl ring-1 ring-noir/5 transition-shadow duration-300 group-hover:shadow-2xl">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={c.image}
-          alt={`${c.title}, ${c.issuer}`}
-          loading="lazy"
-          draggable={false}
-          className="h-full w-full object-contain p-4"
-        />
+        {c.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={c.image}
+            alt={`${c.title}, ${c.issuer}`}
+            loading="lazy"
+            draggable={false}
+            className="h-full w-full object-contain p-4"
+          />
+        ) : (
+          <TextPlate c={c} />
+        )}
       </div>
       <div className={floatCaption ? "absolute inset-x-0 top-full mt-3" : "mt-3"}>
         <p className="text-sm leading-snug text-noir/85 md:text-base">
           {c.title}
         </p>
         <p className="label mt-1.5 text-noir/40">
-          {c.issuer} · {formatDate(c.date)}
+          {meta(c)}
         </p>
       </div>
     </button>
@@ -446,7 +473,7 @@ export default function Certifications() {
           <span className="label text-cherry">Certificates &amp; Recognition</span>
         </FadeIn>
         <h2 className="mx-auto mt-6 max-w-3xl font-display text-3xl leading-[1.08] tracking-[-0.01em] md:text-5xl lg:mx-0">
-          Backed by Harvard, IBM and others.
+          Backed by AWS, Harvard, IBM and others.
         </h2>
         <p className="mx-auto mt-5 max-w-xl leading-relaxed text-noir/60 lg:mx-0">
           I&apos;m largely self-taught. These are the certificates and
@@ -535,19 +562,23 @@ export default function Certifications() {
             </button>
 
             <div className="flex items-center justify-center bg-noir/[0.04] p-6 md:p-10">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={cert.image}
-                alt={cert.title}
-                className="max-h-[58vh] w-auto max-w-full rounded-sm object-contain shadow-lg"
-              />
+              {cert.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={cert.image}
+                  alt={cert.title}
+                  className="max-h-[58vh] w-auto max-w-full rounded-sm object-contain shadow-lg"
+                />
+              ) : (
+                <TextPlate c={cert} />
+              )}
             </div>
 
             <div className="flex flex-col gap-4 border-t border-noir/10 p-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="font-display text-xl md:text-2xl">{cert.title}</p>
                 <p className="label mt-1 text-noir/50">
-                  {cert.issuer} · {formatDate(cert.date)}
+                  {meta(cert)}
                 </p>
               </div>
               {cert.url && (

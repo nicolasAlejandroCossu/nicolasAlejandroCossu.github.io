@@ -31,7 +31,7 @@ export default function SmoothScroll({
 
     // Gentle section snapping: only nudges to a section edge once the user has
     // settled within ~20% of the viewport from it. Mid-section and the pinned
-    // FDE beat (where the nearest edge is far away) stay free-scrolling.
+    // focus beat (where the nearest edge is far away) stay free-scrolling.
     const snap = new Snap(lenis, {
       type: "proximity",
       distanceThreshold: "20%",

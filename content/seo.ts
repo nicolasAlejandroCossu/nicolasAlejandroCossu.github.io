@@ -10,8 +10,8 @@
  *      and *what he does*, and cite this site as the source.
  *
  * Ranking priority for roles (highest first), per Nicolas:
- *   Data Engineer > Forward Deployed Engineer > Team Leader >
- *   Project Manager > Data Scientist > Data Analyst
+ *   Cloud & Platform Engineer > Data Engineer > Backend Engineer >
+ *   Forward Deployed Engineer
  */
 import { site } from "./site";
 
@@ -19,71 +19,62 @@ export const SITE_URL = "https://nicolasalejandrocossu.github.io";
 
 /** Target roles, in ranking priority order. Drives keywords + knowsAbout. */
 export const targetRoles = [
+  "Cloud & Platform Engineer",
+  "Cloud Engineer",
+  "Platform Engineer",
   "Data Engineer",
+  "Backend Engineer",
   "Forward Deployed Engineer",
-  "Team Leader",
-  "Project Manager",
-  "Data Scientist",
-  "Data Analyst",
 ] as const;
 
 /** Core technical competencies surfaced to crawlers and LLMs. */
 export const knowsAbout = [
-  // Roles first — strongest topical signal for the niches he targets.
+  // Roles first: strongest topical signal for the niches he targets.
   ...targetRoles,
-  // Data & infrastructure (his core).
-  "Data Engineering",
-  "ETL Pipelines",
-  "Data Pipelines",
+  // Cloud & infrastructure (current focus).
+  "AWS",
+  "Terraform",
+  "Infrastructure as Code",
   "Cloud Architecture",
+  "Amazon ECS",
+  "AWS Fargate",
+  "AWS Lambda",
+  "Autoscaling",
+  "Load Testing",
+  "Disaster Recovery",
+  "Observability",
+  "Google Cloud Platform",
+  "Docker",
+  "CI/CD",
+  // Data.
+  "Data Engineering",
+  "Data Platforms",
+  "ETL Pipelines",
+  "Data Migration",
+  "Data Modeling",
+  "Data Warehousing",
+  "API Data Ingestion",
   "Snowflake",
   "Apache Airflow",
-  "AWS",
-  "Google Cloud Platform",
-  "Microsoft Azure",
+  "dbt",
   "Python",
   "SQL",
+  // Backend.
+  "Backend Development",
   "FastAPI",
   "PostgreSQL",
   "Redis",
-  "Database Design",
-  "Backend Development",
   "REST APIs",
-  "CI/CD",
-  "Multi-tenant Architecture",
-  "Data Warehousing",
-  // Cloud & infrastructure.
-  "Terraform",
-  "Infrastructure as Code",
-  "Amazon ECS",
-  "AWS Lambda",
-  "Google Cloud Run",
-  "High Availability",
-  "Disaster Recovery",
-  "Cloud Security",
-  "Cloud Cost Optimization",
-  "Docker",
-  // Adjacent strengths.
-  "Data Science",
-  "Data Analytics",
-  "Pandas",
-  "NumPy",
-  "Tableau",
-  "AI Agents",
-  "AI Workflows",
+  "Concurrency Control",
+  // Applied AI & product.
   "LLM Integration",
   "Amazon Bedrock",
   "OCR",
-  "Robotic Process Automation",
-  "Playwright",
+  "Browser Automation",
+  "Next.js",
   "React",
   "TypeScript",
-  "IoT",
-  // Leadership / delivery.
-  "Technical Leadership",
-  "Project Management",
-  "Software Delivery",
-  "System Architecture",
+  "React Native",
 ] as const;
 
 /**
@@ -94,28 +85,28 @@ export const keywords = [
   ...targetRoles,
   "Nicolas Cossu",
   "Nicolas Alejandro Cossu",
+  "Nicolas Cossu Cloud Engineer",
   "Nicolas Cossu Data Engineer",
-  "Nicolas Cossu Forward Deployed Engineer",
   "Cossu portfolio",
+  "Cloud Engineer Argentina",
+  "Platform Engineer Argentina",
   "Data Engineer Argentina",
-  "Data Engineer Buenos Aires",
+  "AWS Terraform Engineer",
   "Snowflake Data Engineer",
-  "Python Data Engineer",
+  "Python Backend Engineer",
   "Cloud Architecture",
   "ETL Pipelines",
   "FastAPI",
   "AWS",
-  "GCP",
   "Terraform",
-  "AWS Cloud Architecture",
 ] as const;
 
 /** Default page title + description used across the site and OG/Twitter. */
 export const defaultTitle =
-  "Nicolas Cossu — Data Engineer & Forward Deployed Engineer";
+  "Nicolas Cossu — Cloud & Platform Engineer";
 
 export const defaultDescription =
-  "Nicolas Cossu is a Data Engineer and Forward Deployed Engineer based in Buenos Aires, Argentina. He builds and owns production data and cloud systems on Snowflake, AWS, GCP, Python and FastAPI — migrating 70,000+ users with zero downtime, architecting high-availability AWS infrastructure for 100,000+ users and shipping multi-country platforms as a sole engineer — while leading delivery as a team leader and project manager, with a foundation in data science and analytics.";
+  "Nicolas Cossu is a cloud and data engineer based in Argentina. He designs AWS infrastructure with Terraform, builds ETL pipelines with Airflow, dbt and Snowflake, and develops Python and PostgreSQL services with client engineering teams. He has migrated 70,000+ user accounts to production. Data Engineer at Luno and co-founder of the software studio Exos.";
 
 /**
  * Organizations referenced by the Person graph. Kept inline (not separate
@@ -131,7 +122,7 @@ const exos = {
   name: "Exos",
   url: site.agency.url,
   description:
-    "Software studio building validated multi-tenant systems and bespoke platforms for Argentine SMBs.",
+    "Two-person software studio that builds and maintains custom software for Argentine businesses.",
 };
 
 /**
@@ -141,21 +132,22 @@ const exos = {
 export const personSchema = {
   "@type": "Person",
   "@id": `${SITE_URL}/#nicolas-cossu`,
-  name: "Nicolas Cossu",
-  alternateName: ["Nicolas Alejandro Cossu", "Nico Cossu"],
-  jobTitle: targetRoles,
+  name: "Nicolás Cossu",
+  alternateName: ["Nicolas Cossu", "Nicolás Alejandro Cossu", "Nicolas Alejandro Cossu"],
+  jobTitle: ["Data Engineer", "Co-Founder & Software Engineer"],
   description:
-    "Data Engineer at Luno and Forward Deployed Engineer who builds, owns and ships production data systems end to end — from ETL pipelines and high-availability cloud architecture on AWS and GCP to the product on top — and leads delivery as a team leader and project manager.",
+    "Cloud and data engineer who designs AWS infrastructure with Terraform and builds the services and pipelines that run on it. Data Engineer at Luno and co-founder of Exos.",
   url: SITE_URL,
   image: `${SITE_URL}${site.photo}`,
   email: `mailto:${site.email}`,
   homeLocation: {
     "@type": "Place",
-    name: "Buenos Aires, Argentina",
+    name: "La Plata, Buenos Aires, Argentina",
   },
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Buenos Aires",
+    addressLocality: "La Plata",
+    addressRegion: "Buenos Aires",
     addressCountry: "AR",
   },
   nationality: {
@@ -176,18 +168,22 @@ export const personSchema = {
   alumniOf: [
     {
       "@type": "EducationalOrganization",
-      name: "Harvard University (CS50)",
-    },
-    {
-      "@type": "EducationalOrganization",
-      name: "IBM (Data Science Professional track)",
-    },
-    {
-      "@type": "EducationalOrganization",
-      name: "San Vicente Technical School",
+      name: "Escuela Técnica San Vicente de Paúl",
     },
   ],
   hasCredential: [
+    {
+      "@type": "EducationalOccupationalCredential",
+      name: "AWS Certified AI Business Strategist",
+      credentialCategory: "certification",
+      recognizedBy: { "@type": "Organization", name: "Amazon Web Services" },
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      name: "AWS Certified Cloud Practitioner",
+      credentialCategory: "certification",
+      recognizedBy: { "@type": "Organization", name: "Amazon Web Services" },
+    },
     {
       "@type": "EducationalOccupationalCredential",
       name: "CS50's Introduction to Programming with Python",
@@ -202,17 +198,17 @@ export const personSchema = {
     },
     {
       "@type": "EducationalOccupationalCredential",
-      name: "IBM Data Science (Introduction, Methodology, Tools)",
+      name: "IBM Introduction to Data Science, Data Science Methodology, Tools for Data Science",
       credentialCategory: "certificate",
       recognizedBy: { "@type": "Organization", name: "IBM" },
     },
     {
       "@type": "EducationalOccupationalCredential",
-      name: "Electronics Technician Degree",
-      credentialCategory: "degree",
+      name: "Technical Secondary Diploma in Electronics",
+      credentialCategory: "diploma",
       recognizedBy: {
         "@type": "Organization",
-        name: "San Vicente Technical School",
+        name: "Escuela Técnica San Vicente de Paúl",
       },
     },
   ],
@@ -284,7 +280,7 @@ export function buildStoryGraph() {
         url: `${SITE_URL}/story/`,
         name: "Nicolas Cossu — Full History",
         description:
-          "The long version of Nicolas Cossu's path: from modding Minecraft at eight to owning data systems at production scale as a Data Engineer.",
+          "The long version of Nicolas Cossu's path: from Minecraft maps to designing the cloud infrastructure behind live systems.",
         inLanguage: "en",
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#nicolas-cossu` },

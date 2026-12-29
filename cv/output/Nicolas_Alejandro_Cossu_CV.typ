@@ -3,10 +3,10 @@
 
 // Apply the rendercv template with custom configuration
 #show: rendercv.with(
-  name: "Nicolas Alejandro Cossu",
-  title: "Nicolas Cossu - CV",
-  footer: context { [#emph[Nicolas Alejandro Cossu -- #str(here().page())\/#str(counter(page).final().first())]] },
-  top-note: [ #emph[Last updated in Sept 2026] ],
+  name: "Nicolás Alejandro Cossu",
+  title: "Nicolás Cossu - CV",
+  footer: context { [#emph[Nicolás Alejandro Cossu -- #str(here().page())\/#str(counter(page).final().first())]] },
+  top-note: [ #emph[Last updated in Dec 2026] ],
   locale-catalog-language: "en",
   text-direction: ltr,
   page-size: "us-letter",
@@ -15,7 +15,7 @@
   page-left-margin: 0.55in,
   page-right-margin: 0.55in,
   page-show-footer: false,
-  page-show-top-note: true,
+  page-show-top-note: false,
   colors-body: rgb(0, 0, 0),
   colors-name: rgb(20, 20, 20),
   colors-headline: rgb(60, 60, 60),
@@ -80,18 +80,18 @@
   entries-highlights-space-between-bullet-and-text: 0.5em,
   date: datetime(
     year: 2026,
-    month: 9,
-    day: 30,
+    month: 12,
+    day: 29,
   ),
 )
 
 
-= Nicolas Alejandro Cossu
+= Nicolás Alejandro Cossu
 
-  #headline([Data & Cloud Engineer · Forward Deployed Engineer])
+  #headline([Cloud & Platform Engineer | AWS, Terraform, Python & PostgreSQL])
 
 #connections(
-  [#connection-with-icon("location-dot")[Buenos Aires, Argentina]],
+  [#connection-with-icon("location-dot")[La Plata, Buenos Aires, Argentina]],
   [#link("mailto:nicolas.cossu2006@gmail.com", icon: false, if-underline: false, if-color: false)[#connection-with-icon("envelope")[nicolas.cossu2006\@gmail.com]]],
   [#link("https://nicolasalejandrocossu.github.io/", icon: false, if-underline: false, if-color: false)[#connection-with-icon("link")[nicolasalejandrocossu.github.io]]],
   [#link("https://linkedin.com/in/nicolas-cossu", icon: false, if-underline: false, if-color: false)[#connection-with-icon("linkedin")[nicolas-cossu]]],
@@ -101,35 +101,29 @@
 
 == Summary
 
-Self-taught Data & Cloud Engineer who builds, owns and ships production systems end to end, from ETL pipelines and high-availability cloud architecture on AWS and GCP to the product on top. I turn ambiguous problems into systems people trust at scale, and I lead delivery from the first scoping call to production, alone or guiding a small team. Strong foundation in data science and analytics, with AI as a force multiplier across the stack.
+Cloud and data engineer based in Argentina. I design AWS infrastructure with Terraform, build ETL pipelines with Airflow, dbt and Snowflake, and work with client engineering teams on migrations and integrations. At Luno, I led the redesign of an event platform's infrastructure and helped validate it under simulated load. I also co-founded Exos, where I work directly with businesses to design, deliver and maintain software.
 
 == Experience
 
 #regular-entry(
   [
-    #strong[Luno], Semi-Senior Data Engineer
+    #strong[Luno (formerly Wollen Labs)], Data Engineer, Cloud Infrastructure & Backend
 
-    - Migrated #strong[70,000+ users] from an undocumented legacy database to a modern system in production with #strong[zero disruption], via custom parsing scripts, fallbacks and automatic backups in a single 10+ hour run.
+    - Led the redesign of an AWS environment for a #strong[live-event platform], separating web, API and background workloads into independently scalable #strong[ECS Fargate] services managed with #strong[Terraform].
 
-    - Architected and built with Terraform the AWS infrastructure to migrate a #strong[100,000+ user] platform under a strict SLA with #strong[high availability]: ECS Fargate (Graviton), RDS Multi-AZ + RDS Proxy, ElastiCache, CloudFront + WAF and Cognito, sized for #strong[live events with 10,000 concurrent users] through scheduled pre-scaling and a shared WebSocket layer.
+    - Combined scheduled capacity planning with reactive scaling to handle event-driven traffic spikes, then evaluated the design in staging through #strong[load tests and recovery exercises].
 
-    - Hardened it with private-only networking (no public subnets, egress allow-list), GuardDuty, Security Hub, KMS, immutable backups and cross-region DR. Built the cost model with usage scenarios and savings levers of up to #strong[\~27\%], and audited the app, surfacing #strong[21 security findings].
+    - Built #strong[ETL pipelines] for a creator analytics platform designed for #strong[100,000+ users] and #strong[millions of rows], ingesting data from multiple APIs with different formats through #strong[Airflow, dbt and Snowflake].
 
-    - Delivered #strong[two production platforms in parallel as the sole engineer] (\~7 weeks, \~60k lines, 100+ endpoints). First, a multi-country credit-analytics platform (FastAPI, React, Snowflake) with a user-defined SQL metrics engine, per-country data isolation and RBAC, on #strong[GCP] (Cloud Run, Cloud SQL, Secret Manager) with Terraform and keyless CI\/CD.
+    - Modeled those sources into consistent datasets with dbt, orchestrated the workers in Airflow and shipped fixes with tests; later reviewed the pipeline after its handoff to another team.
 
-    - Second, an #strong[RPA] operations console orchestrating a Playwright bot fleet across 5 countries over a WireGuard VPN, with a PostgreSQL job queue, encrypted credentials, an immutable audit log and live compliance dashboards.
+    - Migrated #strong[70,000+ user accounts] from a legacy platform to production with no reported service interruption, building custom parsing scripts, fallback logic and backup procedures.
 
-    - Built the AI layer of a serverless OCR document pipeline on AWS (S3, Lambda, Textract, SNS), with an #strong[Amazon Bedrock] LLM fallback running in-VPC for layouts the rules can't resolve.
-
-    - Own high-volume, high-concurrency APIs (FastAPI), relational schemas and production ETL pipelines on Snowflake, Airflow and AWS, with CI\/CD, automated backups and migrations.
-
-    - Wrote the winning technical proposal #strong[for a key client], then designed its cloud infrastructure from scratch.
-
-    - Promoted to Semi-Senior and made permanent; now guide projects and mentor a junior teammate in a multidisciplinary company of \~50 people, working under Scrum.
+    - Built a credit analytics application with #strong[FastAPI, React and Snowflake], implementing country-level access controls and configurable reporting metrics.
 
   ],
   [
-    New York, US (Remote)
+    Remote
 
     Apr 2025 – present
 
@@ -138,75 +132,58 @@ Self-taught Data & Cloud Engineer who builds, owns and ships production systems 
 
 #regular-entry(
   [
-    #strong[Exos], Co-Founder & Engineer
+    #strong[Exos], Co-Founder & Software Engineer
 
-    - Co-founded a software studio delivering validated multi-tenant systems and bespoke platforms for Argentine SMBs, owning the full arc from scoping to production, with #strong[6+ projects] delivered and running in production.
+    - Co-founded a #strong[two-person software studio] and work with business owners to scope, build and maintain custom applications.
 
-    - Owned #strong[Cortex Events] end to end, a national-scale platform for medical congresses (three connected systems for industries, physicians and organisers): negotiation, roadmap, estimation, architecture, backend, infrastructure and full frontend. Two people, three months.
+    - Built e-commerce workflows for #strong[inventory reservations, payment reconciliation] and shipping integrations using FastAPI, PostgreSQL and Next.js.
 
-    - Won the Cortex Events proposal, then architected its cloud infrastructure from zero (Next.js, FastAPI, PostgreSQL, AWS).
-
-    - Building #strong[CapyThemAll], an ecommerce product with a companion mobile pet game, running on the studio's multi-tenant ecosystem.
+    - Developed reusable storefront and backend components to support new client implementations and ongoing maintenance.
 
   ],
   [
-    Buenos Aires, Argentina
+    Argentina
 
     May 2026 – present
 
   ],
 )
 
+== Technical Skills
+
+#strong[Cloud & Infrastructure:] AWS (ECS Fargate, Lambda, S3, RDS, CloudFront, CloudWatch), Terraform, Docker, CI\/CD, GCP
+
+#strong[Backend:] Python, FastAPI, SQLAlchemy, Alembic, PostgreSQL, Redis, REST APIs, job queues
+
+#strong[Data:] SQL, Snowflake, Airflow, dbt, ETL, API ingestion, data modeling, data warehousing, migrations
+
+#strong[AI & Frontend:] Amazon Bedrock, OCR (Textract), Playwright, Next.js, React, TypeScript
+
+#strong[Languages:] Spanish (native), English (C1 Advanced, EF SET 2025)
+
+== Certifications
+
+- #strong[AWS:] AWS Certified AI Business Strategist (2026); AWS Certified Cloud Practitioner (2026)
+
+- #strong[Harvard CS50:] Introduction to Databases with SQL (2025); Introduction to Programming with Python (2024)
+
+- #strong[IBM:] Introduction to Data Science, Data Science Methodology, Tools for Data Science (2024)
+
 == Education
 
 #education-entry(
   [
-    #strong[San Vicente Technical High School], Electronics
+    #strong[Escuela Técnica San Vicente de Paúl], Technical Secondary Diploma in Electronics
 
-    - #strong[Top-performing student of the entire institution], flag-bearer, GPA 9.45\/10
+    - Top of the institution, flag-bearer, GPA 9.45\/10. Pedro B. Palacios Distinction, La Plata City Council.
 
-    - Led the data infrastructure (MQTT, REST APIs, documented PostgreSQL schema) for the Siemens LOGO! national contest team.
+    - Led a team in the national Siemens LOGO! Contest (2025), covering MQTT, REST APIs and a documented PostgreSQL schema.
 
   ],
   [
-    Buenos Aires, Argentina
+    La Plata, Argentina
 
     Mar 2019 – Dec 2025
 
   ],
-  degree-column: [
-    #strong[Technician]
-  ],
 )
-
-== Skills
-
-#strong[Programming:] Python, SQL, TypeScript, Bash
-
-#strong[Data & Backend:] Snowflake, Apache Airflow, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Redis, ETL\/ELT, Data Warehousing, Database Design, REST APIs
-
-#strong[Cloud & DevOps:] AWS (EC2, ECS Fargate, Lambda, EventBridge, S3, RDS, ElastiCache, CloudFront, WAF, Cognito, SNS, SES, Route 53, CloudWatch, Secrets Manager, Textract, Bedrock), GCP (Cloud Run, Cloud SQL, Secret Manager, Artifact Registry), Microsoft Azure, Terraform, Docker, GitHub Actions, CI\/CD
-
-#strong[Architecture & Security:] High Availability, Disaster Recovery, Multi-tenant Architecture, Cloud Cost Modeling, OAuth\/OIDC, JWT, RBAC, Encryption (KMS, AES-256-GCM), WireGuard
-
-#strong[Data Science & Analytics:] Pandas, NumPy, Matplotlib, Seaborn, scikit-learn, XGBoost, PySpark, dbt, Tableau, Power BI
-
-#strong[AI & Automation:] AI Agents, AI Workflows, LLM integration (Amazon Bedrock, Gemini), OCR, RPA (Playwright), n8n, Make
-
-#strong[Frontend:] React, Next.js, TypeScript, Tailwind CSS, Recharts, React Native. Production dashboards and admin apps, shipped with AI as a force multiplier.
-
-#strong[Ways of working:] Technical Leadership, Project Management, System Architecture, Scrum, Notion, Swagger
-
-#strong[Languages:] Spanish (native), English (fluent, EF SET C1)
-
-== Certificates and Awards
-
-- #strong[Harvard CS50:] Introduction to Programming with Python (2024); Introduction to Databases with SQL (2025)
-
-- #strong[IBM Data Science:] Introduction to Data Science, Data Science Methodology, Data Science Tools (2024)
-
-- #strong[EF SET English Certificate:] C1 Advanced (2025)
-
-- #strong[Siemens LOGO! National Contest:] Recognition, as Project Manager & Data Engineer (2025)
-
-- #strong[Pedro B. Palacios National Award:] La Plata Deliberative Council (2025)
